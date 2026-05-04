@@ -1,0 +1,6 @@
+{
+    "python.analysis.extraPaths": [
+        "./backend/ml_pipeline",
+        "./backend"
+    ]
+}

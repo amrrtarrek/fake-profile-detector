@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fake Profile Detector</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="main-container">
+        <!-- Main Form Card -->
+        <div class="glass-card main-card">
+            <h1 class="title">Profile Detector</h1>
+            
+            <!-- Method Selector Tabs -->
+            <div class="tabs-container">
+                <button class="tab-btn active" id="tab-manual" type="button">Manual Entry</button>
+                <button class="tab-btn" id="tab-url" type="button">Paste URL</button>
+            </div>
+            
+            <!-- Manual Entry Form -->
+            <form id="form-manual">
+                <div class="input-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" class="glass-input" placeholder="e.g. JohnDoe99" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="bio_text">Bio Text</label>
+                    <textarea id="bio_text" class="glass-input" placeholder="e.g. Love photography and coffee. ☕📸" rows="3" required></textarea>
+                    <div id="char-counter" class="char-counter">Characters: 0 / 150</div>
+                </div>
+
+                <div class="input-group">
+                    <label for="follower_count">Follower Count</label>
+                    <input type="number" id="follower_count" class="glass-input" placeholder="e.g. 1200" min="0" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="following_count">Following Count</label>
+                    <input type="number" id="following_count" class="glass-input" placeholder="e.g. 50" min="0" required>
+                </div>
+
+                <button type="submit" class="btn-primary" id="btn-submit-manual">
+                    Analyze Profile
+                </button>
+            </form>
+
+            <!-- URL Entry Form (Hidden by default) -->
+            <form id="form-url" class="hidden">
+                <div class="input-group">
+                    <label for="profile_url">Profile URL</label>
+                    <input type="url" id="profile_url" class="glass-input" placeholder="e.g. https://instagram.com/johndoe99" required>
+                </div>
+                <button type="submit" class="btn-primary" id="btn-submit-url" style="margin-top: 24px;">
+                    Analyze URL
+                </button>
+            </form>
+
+            <!-- Loading State -->
+            <div id="loading-spinner" class="hidden">
+                <div class="spinner"></div>
+                <p>Analyzing profile patterns...</p>
+            </div>
+        </div>
+
+        <!-- Results Card -->
+        <div id="results-container" class="glass-card results-card hidden">
+            <h2 id="prediction-result">Real Profile</h2>
+            <p class="confidence">Confidence Score: <span id="confidence-score">98.5%</span></p>
+            
+            <div id="raw-features-container" class="raw-features hidden">
+                <h3 class="features-title">Extracted Features</h3>
+                <pre id="raw-features"></pre>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="api_client.js"></script>
+    <script src="ui_logic.js"></script>
+</body>
+</html>
